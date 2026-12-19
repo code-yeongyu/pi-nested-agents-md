@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { injectDirectoryContext } from "../src/core/inject-directory-context.js";
 import { InjectionCache } from "../src/core/injection-cache.js";
 import { createTestTree } from "./fixtures/create-tree.js";
@@ -36,11 +37,11 @@ async function runMiddleware(
 	handlers: Handler[],
 	ctx: MiddlewareContext,
 ): Promise<ReadToolResultLike> {
-	let current: ReadToolResultLike = { ...event, content: [...event.content] };
+	const current: ReadToolResultLike = { ...event, content: [...event.content] };
 	for (const handler of handlers) {
 		const result = await handler(current, ctx);
 		if (result?.content !== undefined) {
-			current = { ...current, content: result.content };
+			current.content = result.content;
 		}
 	}
 	return current;
@@ -98,6 +99,7 @@ describe("tool_result middleware integration", () => {
 				.join("\n");
 			expect(allText).toContain("modified");
 			expect(allText).toContain("# src rules");
+			expect(event.content).toEqual([{ type: "text", text: "original content" }]);
 		} finally {
 			await tree.cleanup();
 		}

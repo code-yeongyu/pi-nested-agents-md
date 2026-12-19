@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { truncateBytes } from "../src/core/truncate.js";
 
 describe("truncateBytes", () => {

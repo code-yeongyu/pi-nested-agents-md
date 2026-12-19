@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { injectDirectoryContext } from "../src/core/inject-directory-context.js";
 import { InjectionCache } from "../src/core/injection-cache.js";
 import { createTestTree } from "./fixtures/create-tree.js";
