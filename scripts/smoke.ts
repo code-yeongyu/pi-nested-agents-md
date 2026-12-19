@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+
 import nestedAgentsMd from "../src/index.js";
 import { createFakePi } from "../test/fixtures/fake-pi.js";
 

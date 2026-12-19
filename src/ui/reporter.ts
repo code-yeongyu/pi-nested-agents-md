@@ -1,4 +1,5 @@
 import { isAbsolute, relative } from "node:path";
+
 import type { InjectionCache } from "../core/injection-cache.js";
 
 export const STATUS_KEY = "ext:nested-agents:status";
@@ -7,6 +8,10 @@ export const WIDGET_KEY = "ext:nested-agents:widget";
 export interface ThemeFn {
 	fg(color: string, text: string): string;
 }
+
+const identityTheme: ThemeFn = {
+	fg: (_color: string, text: string) => text,
+};
 
 export interface UiSurface {
 	hasUI: boolean;
@@ -89,7 +94,3 @@ function displayPath(cwd: string, absolutePath: string): string {
 	if (rel === "" || rel === ".." || rel.startsWith("../") || isAbsolute(rel)) return absolutePath;
 	return rel;
 }
-
-const identityTheme: ThemeFn = {
-	fg: (_color: string, text: string) => text,
-};

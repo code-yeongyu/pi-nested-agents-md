@@ -4,7 +4,9 @@
 
 ### Changed
 
-- CI and the development docs use Bun 1.4.4 (was 1.4.2).
+- Use Bun 1.5.0's built-in lint and format commands, with local rules and regression fixtures for TypeScript.
+- Run `tsc --noEmit` with TypeScript 7.1.2 instead of the native preview.
+- Test against `@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent` 1.10.0 without narrowing the host peer ranges.
 
 ## 0.1.1 - 2026-09-24
 

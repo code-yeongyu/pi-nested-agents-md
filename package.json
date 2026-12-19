@@ -31,10 +31,13 @@
 	"scripts": {
 		"clean": "rm -rf dist *.tsbuildinfo",
 		"build": "echo 'nothing to build'",
-		"typecheck": "tsgo --noEmit",
-		"lint": "biome check .",
-		"lint:fix": "biome check --write .",
-		"check": "tsgo --noEmit && biome check .",
+		"typecheck": "tsc --noEmit",
+		"lint": "bun lint --no-script --type-aware --max-warnings=0 src test scripts",
+		"lint:fix": "bun lint --no-script --type-aware --max-warnings=0 --fix src test scripts && bun run fmt",
+		"fmt": "bun fmt --no-script src test scripts",
+		"fmt:check": "bun fmt --no-script --check src test scripts",
+		"check": "bun run typecheck && bun run lint && bun run fmt:check",
+		"test:lint": "bun scripts/test-lint.mjs",
 		"test": "vitest --run",
 		"test:watch": "vitest",
 		"smoke": "tsx scripts/smoke.ts"
@@ -49,11 +52,9 @@
 		"@earendil-works/pi-coding-agent": "*"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
 		"@earendil-works/pi-ai": "1.10.0",
 		"@earendil-works/pi-coding-agent": "1.10.0",
 		"@types/node": "26.6.12",
-		"@typescript/native-preview": "7.0.0-dev.20260707.2",
 		"@vitest/coverage-v8": "5.1.2",
 		"tsx": "4.23.16",
 		"typescript": "7.1.2",

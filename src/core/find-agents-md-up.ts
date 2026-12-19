@@ -1,5 +1,6 @@
 import { constants, promises as fsPromises } from "node:fs";
 import { dirname, isAbsolute, join, relative } from "node:path";
+
 import { DEFAULT_FILE_NAMES } from "./types.js";
 
 export interface FindAgentsMdUpInput {

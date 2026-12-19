@@ -1,5 +1,5 @@
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+
 import { resolveAndContain } from "../src/core/containment.js";
 import { createTestTree } from "./fixtures/create-tree.js";
 
@@ -25,12 +25,13 @@ describe("resolveAndContain", () => {
 
 	it("returns null when the file resolves outside the project root", async () => {
 		// given
-		const tree = await createTestTree({ "src/file.ts": "x", "../outside-of-root.ts": "y" });
+		const tree = await createTestTree({ "repo/src/file.ts": "x", "outside-of-root.ts": "y" });
 		try {
-			const escaping = join(tree.root, "..", "outside-of-root.ts");
-
 			// when
-			const result = await resolveAndContain({ filePath: escaping, rootDir: tree.root });
+			const result = await resolveAndContain({
+				filePath: tree.path("outside-of-root.ts"),
+				rootDir: tree.path("repo"),
+			});
 
 			// then
 			expect(result).toBeNull();

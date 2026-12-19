@@ -1,4 +1,4 @@
-type EventHandler = (event: unknown, ctx: unknown) => Promise<unknown> | unknown;
+type EventHandler = (event: unknown, ctx: unknown) => unknown;
 
 export interface CapturedNotify {
 	message: string;
@@ -71,7 +71,7 @@ export interface FakePi {
 export function createFakePi(options: FakePiOptions): FakePi {
 	const handlers = new Map<string, EventHandler[]>();
 	const commands = new Map<string, (args: string, ctx: unknown) => Promise<void> | void>();
-	const flagValues: Record<string, unknown> = { ...(options.flagValues ?? {}) };
+	const flagValues: Record<string, unknown> = { ...options.flagValues };
 	const captured: FakePi["captured"] = {
 		statuses: [],
 		widgets: [],

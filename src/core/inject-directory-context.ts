@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { dirname } from "node:path";
+
 import { resolveAndContain } from "./containment.js";
 import { InjectionFileReadError } from "./errors.js";
 import { findAgentsMdUp } from "./find-agents-md-up.js";

@@ -177,14 +177,21 @@ The pi adapter (`src/index.ts`) only wires events and pushes results to the UI r
 
 ## Development
 
-Bun 1.4.4 is the primary toolchain. npm remains supported for consumers (`npm ci && npm test`).
+Bun 1.5.0 is the primary toolchain. npm remains supported for consumers (`npm ci --ignore-scripts && npm test`).
 
 ```bash
-bun install        # installs vitest, typescript, pi types (or: npm install)
-bun test           # runs vitest --run
-bun run check      # tsgo --noEmit && biome check .
+bun install --frozen-lockfile --ignore-scripts
+bun run test       # runs vitest --run
+bun run check      # TypeScript 7.1.2 (tsc --noEmit), Bun lint and format checks
+bun run test:lint  # check the rules against positive and negative fixtures
+bun run lint:fix   # apply safe lint fixes and format
 bun run test:watch # vitest watch mode
 ```
+
+Use `bun run lint` and `bun run fmt:check` for individual checks. These run
+`bun lint --no-script --type-aware` and `bun fmt --no-script --check` on `src`, `test` and `scripts`.
+Bun loads the native rules and local plugin from `.oxlintrc.json`; `bunfig.toml` sets tabs,
+tab width 3, line width 120 and import sorting. No separate linter or formatter is required.
 
 The test suite includes:
 
